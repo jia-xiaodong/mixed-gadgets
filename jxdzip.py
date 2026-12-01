@@ -304,7 +304,7 @@ class App(tk.Tk):
         if settings is None:
             return
         source = tuple(self.selected_files)
-        destination = filedialog.asksaveasfilename(title="保存压缩包", initialfile=(Path(source[0]).name + ".zip" if len(source) == 1 else "压缩文件.zip"), defaultextension=".zip", filetypes=[("ZIP 压缩包", "*.zip")], parent=self)
+        destination = filedialog.asksaveasfilename(title="保存压缩包", initialfile=(Path(source[0]).name + ".myzip" if len(source) == 1 else "压缩文件.myzip"), defaultextension=".myzip", filetypes=[("ZIP 压缩包", "*.myzip")], parent=self)
         if destination:
             self.run(compress_file, source, destination, *settings)
 
@@ -312,7 +312,7 @@ class App(tk.Tk):
         settings = self.settings()
         if settings is None:
             return
-        source = filedialog.askopenfilename(title="选择压缩包", filetypes=[("ZIP 压缩包", "*.zip"), ("所有文件", "*.*")], parent=self)
+        source = filedialog.askopenfilename(title="选择压缩包", filetypes=[("ZIP 压缩包", "*.myzip"), ("所有文件", "*.*")], parent=self)
         if not source:
             return
         directory = filedialog.askdirectory(title="选择解压输出目录", parent=self)
